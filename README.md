@@ -11,12 +11,12 @@ This project treats a product patch as a natural A/B test. The methodology is di
 - Matches pulled from before and after a specific patch
 - Rank brackets: Gold and Diamond (for subgroup comparison)
 
-## Statistical Methods (mapped to course syllabus)
+## Statistical Methods used
 - Descriptive Statistics: distributions, outliers, missing values
 - Point Estimators & Confidence Intervals: surrender rate and game duration estimates
 - Hypothesis Testing: two-proportion z-test (surrender rate), Mann-Whitney U (game duration)
 - Regression: logistic regression controlling for rank, position, and duration
-- Robustness Checks: conclusions before vs. after outlier removal
+- Robustness Checks: conclusions before vs after outlier removal
 
 ## Repository Structure
 (To be filled as the project develops)
@@ -25,7 +25,7 @@ This project treats a product patch as a natural A/B test. The methodology is di
 (To be filled after data collection script is ready)
 
 ## Status
-Project setup phase — data collection starting soon.
+Still building the set up, data collection starting soon (I hope)
 
 ## Specific Design Decisions
 
@@ -52,10 +52,9 @@ Logistic regression: `surrender ~ patch + rank_bracket + team_position + game_du
 (to be refined after data exploration).
 
 ## Data Collection Plan
-- Riot API Match-V5, EUW region (closest to you; consistent player base).
+- Riot API Match-V5, EUW region.
 - Development key limits: 20 req/s, 100 req/2min . Pull in **small batches**
   and store raw JSON locally in `data/raw/` (never committed to GitHub).
-- Target sample: **~150–200 matches per group per rank bracket** (enough for
-  stable proportions and nonparametric tests; adjust after a pilot pull).
+- Target sample: **~150–200 matches per group per rank bracket** 
 - Pull order: get match IDs by PUUID (from a small set of seed players or the
   league-entries endpoint), then fetch match details one by one.
