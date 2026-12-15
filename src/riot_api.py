@@ -8,9 +8,8 @@ from dotenv import load_dotenv
 load_dotenv()
 API_KEY = os.getenv("RIOT_API_KEY")
 HEADERS = {"X-Riot-Token": API_KEY}
-
 REGION = "europe"      # regional routing for Account-V1 / Match-V5
-PLATFORM = "euw1"      # platform routing (used only if you later need League-V4)
+PLATFORM = "euw1"      # platform routing (used only if League-V4 is needed later, just in case)
 RAW_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
 os.makedirs(RAW_DIR, exist_ok=True)
 
@@ -56,16 +55,14 @@ def fetch_and_save_match(match_id: str) -> bool:
     time.sleep(DELAY_SECONDS)
     return True
 
-
 def unix_seconds(dt: datetime) -> int:
     return int(dt.replace(tzinfo=timezone.utc).timestamp())
 
-
 if __name__ == "__main__":
-    # Example: pull matches from the last 14 days
+    # Example: pull matches from the last year
     puuid = get_puuid("slash353", "EUW")
     now = datetime.now(timezone.utc)
-    two_weeks_ago = now - timedelta(days=90)
+    two_weeks_ago = now - timedelta(days=365)
     start = unix_seconds(two_weeks_ago)
     end = unix_seconds(now)
 
