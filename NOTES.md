@@ -1,9 +1,8 @@
 # Project Notes
 
-## Status (end of session)
+## Status 
 - API chain works: key → PUUID → match IDs → match details.
-- 14-day filter returns [] because ranked matches are older than 14 days.
-- `git push` completed with `src/riot_api.py` and `01_data_collection.ipynb`.
+- No ranked matches in my private account, no possibility for toy experiment before using other's players data
 
 ## Next step
 - Switch data collection from "own account" to seed players via League-V4
